@@ -1,0 +1,33 @@
+{
+  "iss": "https://example-platform.com",
+  "sub": "b331f313-3f8f-11eb-9630-6eb233e8f309",
+  "aud": [
+    "MDAwMDAx"
+  ],
+  "exp": 1639827147,
+  "iat": 1639826847,
+  "nonce": "nonce61bdc59f7c5f70.47397994",
+  "https://purl.imsglobal.org/spec/lti/claim/message_type": "LtiResourceLinkRequest",
+  "https://purl.imsglobal.org/spec/lti/claim/version": "1.3.0",
+  "https://purl.imsglobal.org/spec/lti/claim/deployment_id": "S_C113210000010",
+  "https://purl.imsglobal.org/spec/lti/claim/target_link_uri": "https://cbt.mexcbt.mext.go.jp/ltiDeliveryProvider/DeliveryTool/launch1p3?delivery=http%3A%2F%2Fcbt.mexcbt.mext.go.jp%2Ftao.rdf%23ib382caa454690ac9eabe518fed484d9755",
+  "https://purl.imsglobal.org/spec/lti/claim/roles": [
+    "http://purl.imsglobal.org/vocab/lis/v2/institution/person#Student",
+    "http://purl.imsglobal.org/vocab/lis/v2/membership#Learner"
+  ],
+  "https://purl.imsglobal.org/spec/lti/claim/context": {
+    "id": "c1d887f0-a1a3-4bca-ae25-c375edcc131a",
+    "title": "6 年 1 組 MEXCBT 練習用"
+  },
+  "https://purl.imsglobal.org/spec/lti/claim/resource_link": {
+    "id": "ba629a2c-5101-11ec-bb1e-48fa0e5788a5",
+    "title": "全国学力・学習状況調査 令和２年 小６ 算数 大問１"
+  },
+  "https://purl.imsglobal.org/spec/lti-ags/claim/endpoint": {
+    "scope": [
+      "https://purl.imsglobal.org/spec/lti-ags/scope/score"
+    ],
+    "lineitem": "https://example-platform.com/lti/ags/c1d887f0-a1a3-4bca-ae25-c375edcc131a/lineitems/c4d5fef2-5101-11ec-bb1e-48fa0e5788a5"
+  },
+  "https://purl.imsglobal.org/spec/lti/claim/custom": []
+}

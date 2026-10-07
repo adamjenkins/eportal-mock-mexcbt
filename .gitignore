@@ -1,0 +1,6 @@
+/var/*
+!/var/.gitkeep
+/config/config.json
+/vendor/
+/composer.lock
+/.phpunit.cache/

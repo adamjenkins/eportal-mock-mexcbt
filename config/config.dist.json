@@ -1,0 +1,19 @@
+{
+  "base_url": "http://127.0.0.1:8301",
+  "client_id": "MDAwMDAx",
+  "portal_id": "portal-0001",
+  "allow_insecure_http": true,
+  "platform": {
+    "issuer": "http://moodledev-next.example",
+    "auth_url": "http://moodledev-next.example/mod/mexcbt/auth.php",
+    "jwks_url": "http://moodledev-next.example/mod/mexcbt/certs.php",
+    "token_url": "http://moodledev-next.example/mod/mexcbt/token.php"
+  },
+  "studylog_delay_seconds": 0,
+  "dl_metadata_encoding": "object",
+  "tests": [
+    {"delivery_id": "http://cbt.mock.local/tao.rdf#i0001", "test_id": "http://cbt.mock.local/tao.rdf#t0001",
+     "title": "全国学力・学習状況調査 練習 小6 算数", "score_maximum": 20, "items": 4,
+     "academic_standard_codes": ["8260263111100000"], "max_attempts": 1, "reviewable": true, "metadata_public": true}
+  ]
+}
