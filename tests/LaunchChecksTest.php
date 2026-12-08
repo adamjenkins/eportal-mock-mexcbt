@@ -82,9 +82,10 @@ final class LaunchChecksTest extends TestCase {
         $this->assertNull(LaunchChecks::result($report, 'dl_accept_types'));
     }
 
-    public function test_appx6_review_launch_passes_after_erratum_e3(): void {
+    public function test_appx6_review_launch_passes_after_resource_link_fix(): void {
         $raw = Harness::fixture('v6-appx6');
-        // The PDF sample's "resource link" (space) is erratum E-3; raw, only that check fails.
+        // The PDF sample's claim key "resource link" has a space instead of an underscore (V6 資料6 p.144);
+        // raw, only that check fails.
         $report = (new LaunchChecks())->run($raw, $this->env($raw));
         $this->assertSame(['resource_link_present'], $this->failed($report));
 

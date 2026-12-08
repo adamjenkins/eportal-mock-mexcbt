@@ -36,7 +36,7 @@ use MockMexcbt\Util;
  * Builds the signed LtiDeepLinkingResponse and auto-posts it to the platform.
  */
 final class DeepLinkController {
-    /** MEXCBT metadata key inside `custom` (V6 p.53; nesting OPEN, SPEC V-3). */
+    /** MEXCBT metadata key inside `custom` (V6 p.53-54; the nesting is inferred: V6 gives a table, no JSON sample). */
     public const METADATA_KEY = 'https://mexcbt.mext.go.jp/lti/metadata';
 
     /**
@@ -48,7 +48,7 @@ final class DeepLinkController {
     }
 
     /**
-     * The `ltiResourceLink` content item for one configured test (RELATIONS §7.1).
+     * The `ltiResourceLink` content item for one configured test (Deep Linking 2.0 §3.2; V6 p.53-54).
      *
      * @param Config $config Config.
      * @param array<string,mixed> $test Test config.

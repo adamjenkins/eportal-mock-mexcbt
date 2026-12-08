@@ -4,10 +4,10 @@
   "portal_id": "portal-0001",
   "allow_insecure_http": true,
   "platform": {
-    "issuer": "http://moodledev-next.example",
-    "auth_url": "http://moodledev-next.example/mod/mexcbt/auth.php",
-    "jwks_url": "http://moodledev-next.example/mod/mexcbt/certs.php",
-    "token_url": "http://moodledev-next.example/mod/mexcbt/token.php"
+    "issuer": "http://moodle.example",
+    "auth_url": "http://moodle.example/mod/mexcbt/auth.php",
+    "jwks_url": "http://moodle.example/mod/mexcbt/certs.php",
+    "token_url": "http://moodle.example/mod/mexcbt/token.php"
   },
   "studylog_delay_seconds": 0,
   "dl_metadata_encoding": "object",

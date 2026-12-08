@@ -15,7 +15,7 @@
 // along with eportal-mock-mexcbt.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Question-metadata API `GET /mjk/apis/getMetaInfo` [SPEC ML-10; 資料9].
+ * Question-metadata API `GET /mjk/apis/getMetaInfo` (V6 Ⅱ-1.3.2.2 ⅲ, pp.70-77; 資料9 pp.156-160).
  *
  * @package    eportal_mock_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>

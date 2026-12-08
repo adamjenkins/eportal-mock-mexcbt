@@ -15,7 +15,7 @@
 // along with eportal-mock-mexcbt.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * The launch check report (RELATIONS §7.3).
+ * The launch check report (served at `GET /_mock/checks/last`).
  *
  * @package    eportal_mock_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>
@@ -31,9 +31,7 @@ use MockMexcbt\Util;
 /**
  * Pure checks over a decoded id_token plus what the mock knows about the login.
  *
- * The ids in RELATIONS §7.3 are all produced. Additional ids (also counted in `ok`):
- * `exp`, `state`, `message_type`, `version`, `target_link_uri`, `resource_link_present`,
- * `review_no_for_user_claim`, `dl_return_url`.
+ * The check ids are listed in README.md ("Check report"); every check counts towards `ok`.
  */
 final class LaunchChecks {
     /** LTI claim prefix. */
@@ -49,12 +47,12 @@ final class LaunchChecks {
     /** Review target path (資料6). */
     public const PATH_REVIEW = '/ltiTestReview/ReviewTool/launch1p3';
 
-    /** Learner-side role URIs [SPEC LTI-3]. */
+    /** Learner-side role URIs (V6 p.49). */
     private const LEARNER_ROLES = [
         'http://purl.imsglobal.org/vocab/lis/v2/institution/person#Student',
         'http://purl.imsglobal.org/vocab/lis/v2/membership#Learner',
     ];
-    /** Staff-side role URIs [SPEC LTI-3]. */
+    /** Staff-side role URIs (V6 p.49). */
     private const STAFF_ROLES = [
         'http://purl.imsglobal.org/vocab/lis/v2/institution/person#Faculty',
         'http://purl.imsglobal.org/vocab/lis/v2/membership#Instructor',
@@ -88,7 +86,8 @@ final class LaunchChecks {
     }
 
     /**
-     * MEXCBT's learner/staff reading of a role list [SPEC LTI-3; V6 p.49].
+     * MEXCBT's learner/staff reading of a role list (V6 p.49: learner roles only = learner; anything
+     * else, including learner and staff roles together, = staff).
      *
      * @param mixed $roles Role list.
      * @return string `learner` or `staff`.

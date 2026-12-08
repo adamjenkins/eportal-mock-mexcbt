@@ -15,7 +15,7 @@
 // along with eportal-mock-mexcbt.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Study-log token endpoint `POST /api/Lti/AccessToken/{portal_id}` [SPEC ML-5..ML-8].
+ * Study-log token endpoint `POST /api/Lti/AccessToken/{portal_id}` (V6 Ⅱ-1.3.2.2 ⅰ, pp.60-64; RFC 7523).
  *
  * @package    eportal_mock_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>
@@ -85,7 +85,7 @@ final class TokenController {
         }
         $assertion = $request->str('client_assertion');
         if ($assertion === '') {
-            return $this->fail('client_assertion is missing (V6 p.62 omits it; RFC 7523 §2.2 requires it, erratum E-2)');
+            return $this->fail('client_assertion is missing (the V6 p.62 table omits it; RFC 7523 §2.2 requires it)');
         }
         $scopes = array_values(array_filter(explode(' ', $request->str('scope')), static fn($s) => $s !== ''));
         if ($scopes === []) {

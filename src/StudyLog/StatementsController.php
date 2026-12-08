@@ -15,7 +15,7 @@
 // along with eportal-mock-mexcbt.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Study-log API `GET|HEAD /v2/xAPI/statements` [SPEC ML-9; V6 pp.65-69].
+ * Study-log API `GET|HEAD /v2/xAPI/statements` (V6 Ⅱ-1.3.2.2 ⅱ, pp.65-69).
  *
  * @package    eportal_mock_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>
