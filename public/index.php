@@ -39,5 +39,6 @@ try {
     $response->send($request->method === 'HEAD');
 } catch (\Throwable $e) {
     error_log('eportal-mock-mexcbt: ' . $e->getMessage());
-    Response::json(['error' => 'server_error', 'detail' => $e->getMessage()], 500)->send();
+    // Startup failed (config or state directory): the detail is in the PHP error log only.
+    Response::json(['error' => 'server_error', 'detail' => 'internal error; see the PHP error log'], 500)->send();
 }

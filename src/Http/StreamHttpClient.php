@@ -28,7 +28,9 @@ namespace MockMexcbt\Http;
 
 /**
  * Stream-context client. TLS peers are verified (the local test site's self-signed certificate
- * fails unless `verify_tls` is false in config).
+ * fails unless `verify_tls` is false in config). Only `http` and `https` URLs are opened: the AGS
+ * line item URL comes from the id_token, and PHP's stream wrappers would otherwise also read
+ * `file://`, `php://`, `data:` and plain paths.
  */
 final class StreamHttpClient implements HttpClient {
     /**
@@ -44,6 +46,10 @@ final class StreamHttpClient implements HttpClient {
      * {@inheritDoc}
      */
     public function request(string $method, string $url, array $headers = [], string $body = ''): array {
+        $scheme = strtolower((string) parse_url($url, PHP_URL_SCHEME));
+        if (!in_array($scheme, ['http', 'https'], true)) {
+            return ['status' => 0, 'headers' => [], 'body' => 'unsupported URL scheme (only http and https)'];
+        }
         $lines = [];
         foreach ($headers as $name => $value) {
             $lines[] = $name . ': ' . $value;

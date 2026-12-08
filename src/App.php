@@ -15,7 +15,7 @@
 // along with eportal-mock-mexcbt.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * Application container and router (RELATIONS §7.1).
+ * Application container and router.
  *
  * @package    eportal_mock_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>
@@ -181,7 +181,12 @@ final class App {
         } catch (\Throwable $e) {
             error_log('eportal-mock-mexcbt: ' . $e::class . ': ' . $e->getMessage() . ' @ ' . $e->getFile()
                 . ':' . $e->getLine());
-            return Response::json(['error' => 'server_error', 'detail' => $e->getMessage()], 500);
+            // The detail can hold file paths or SQL errors: send it only when config `debug` is true.
+            $body = ['error' => 'server_error', 'detail' => 'internal error; see the PHP error log'];
+            if ($this->config->get('debug', false) === true) {
+                $body['detail'] = $e->getMessage();
+            }
+            return Response::json($body, 500);
         }
     }
 

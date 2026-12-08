@@ -33,7 +33,8 @@ use MockMexcbt\Util;
 
 /**
  * Test-harness endpoints. When config `admin_token` is non-empty, every call needs the header
- * `X-Mock-Token: <admin_token>`; by default (local runs) they are open.
+ * `X-Mock-Token: <admin_token>`. Without it they are open to loopback clients only (local runs)
+ * and refused (403) to every other client.
  */
 final class MockController {
     /**
@@ -45,14 +46,22 @@ final class MockController {
     }
 
     /**
-     * Returns a 403 response when the admin token does not match, else null.
+     * Returns a 403 response when the admin token does not match, or when no admin token is
+     * configured and the client is not on the loopback interface; else null.
      *
      * @param Request $request Request.
      * @return Response|null
      */
     private function guard(Request $request): ?Response {
         $token = (string) $this->app->config->get('admin_token', '');
-        if ($token !== '' && !hash_equals($token, $request->header('x-mock-token'))) {
+        if ($token === '') {
+            if (!$request->is_loopback()) {
+                return Response::json(['error' => 'forbidden',
+                    'detail' => '/_mock/* is open to 127.0.0.1 / ::1 only unless admin_token is set'], 403);
+            }
+            return null;
+        }
+        if (!hash_equals($token, $request->header('x-mock-token'))) {
             return Response::json(['error' => 'forbidden'], 403);
         }
         return null;

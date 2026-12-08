@@ -39,6 +39,8 @@ final class Request {
      * @param array<string,mixed> $post Form parameters.
      * @param array<string,string> $headers Headers, lower-case names.
      * @param string $body Raw body.
+     * @param string $remote Client IP address (REMOTE_ADDR); '' when unknown. In-process callers
+     *     (tests, the self-test) default to the loopback address.
      */
     public function __construct(
         public readonly string $method,
@@ -47,6 +49,7 @@ final class Request {
         public readonly array $post = [],
         public readonly array $headers = [],
         public readonly string $body = '',
+        public readonly string $remote = '127.0.0.1',
     ) {
     }
 
@@ -72,7 +75,26 @@ final class Request {
         }
         $body = (string) file_get_contents('php://input');
         return new self(strtoupper((string) ($_SERVER['REQUEST_METHOD'] ?? 'GET')), $path ?: '/',
-            $_GET, $_POST, $headers, $body);
+            $_GET, $_POST, $headers, $body, (string) ($_SERVER['REMOTE_ADDR'] ?? ''));
+    }
+
+    /**
+     * Whether the client is on the loopback interface (127.0.0.0/8, ::1 or ::ffff:127.0.0.0/104).
+     *
+     * An unknown ('') address is not loopback. Behind a reverse proxy on the same host every client
+     * looks like loopback: do not put the mock behind one.
+     *
+     * @return bool
+     */
+    public function is_loopback(): bool {
+        $addr = strtolower(trim($this->remote));
+        if (str_starts_with($addr, '::ffff:')) {
+            $addr = substr($addr, 7);
+        }
+        if (filter_var($addr, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4)) {
+            return str_starts_with($addr, '127.');
+        }
+        return filter_var($addr, FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) !== false && inet_pton($addr) === inet_pton('::1');
     }
 
     /**

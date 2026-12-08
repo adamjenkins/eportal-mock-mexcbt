@@ -15,7 +15,7 @@
 // along with eportal-mock-mexcbt.  If not, see <http://www.gnu.org/licenses/>.
 
 /**
- * JSON configuration (RELATIONS §7.2).
+ * JSON configuration (`config/config.dist.json` documents the keys).
  *
  * @package    eportal_mock_mexcbt
  * @copyright  2026 Adam Jenkins <adam@wisecat.net>
@@ -29,14 +29,14 @@ namespace MockMexcbt;
 /**
  * Read-only view of config/config.json (or the file named by MOCK_CONFIG).
  *
- * Keys beyond RELATIONS §7.2 are optional extensions with defaults:
+ * Keys beyond those in config.dist.json are optional, with defaults:
  * `platform.studylog_jwks_url`, `swap_scopes`, `admin_token`, `token_ttl`, `jwks_cache_seconds`,
- * `clock_skew_seconds`, `var_dir`, `verify_tls`.
+ * `clock_skew_seconds`, `var_dir`, `verify_tls`, `debug` (send exception messages to clients).
  */
 final class Config {
-    /** Study-log scope [SPEC ML-8]. */
+    /** Study-log scope (V6 p.61, p.70). */
     public const SCOPE_STUDYLOG = 'https://mexcbt.mext.go.jp/auth/scope/studylog.readonly';
-    /** Question-metadata scope [SPEC ML-8]. */
+    /** Question-metadata scope (V6 p.61, p.70). */
     public const SCOPE_TESTMETA = 'https://mexcbt.mext.go.jp/auth/scope/testmeta.readonly';
 
     /** @var array<string,mixed> Raw decoded config. */
@@ -65,8 +65,12 @@ final class Config {
     public static function load(string $root): self {
         $path = getenv('MOCK_CONFIG') ?: '';
         if ($path === '') {
-            $path = is_file($root . '/config/config.json') ? $root . '/config/config.json'
-                : $root . '/config/config.dist.json';
+            $path = $root . '/config/config.json';
+            if (!is_file($path)) {
+                $path = $root . '/config/config.dist.json';
+                error_log('eportal-mock-mexcbt: WARNING: config/config.json missing, using config.dist.json. '
+                    . 'Copy it to config/config.json and set platform.* to your Moodle site.');
+            }
         }
         if (!is_readable($path)) {
             throw new \RuntimeException('Config file not readable: ' . $path);
@@ -126,7 +130,8 @@ final class Config {
     }
 
     /**
-     * JWKS URL used to verify study-log client assertions (defaults to the LTI JWKS, SPEC ML-5).
+     * JWKS URL used to verify study-log client assertions (defaults to the LTI JWKS: V6 p.60-61 says
+     * the portal uses the same key pair as for LTI).
      *
      * @return string
      */
@@ -136,7 +141,8 @@ final class Config {
     }
 
     /**
-     * Scope that grants the study-log API, honouring the E-1 swap switch.
+     * Scope that grants the study-log API, honouring `swap_scopes` (the V6 p.61 table pairs the two
+     * scopes the other way round from p.70).
      *
      * @return string
      */
@@ -145,7 +151,7 @@ final class Config {
     }
 
     /**
-     * Scope that grants the metadata API, honouring the E-1 swap switch.
+     * Scope that grants the metadata API, honouring `swap_scopes` (see studylog_scope()).
      *
      * @return string
      */
